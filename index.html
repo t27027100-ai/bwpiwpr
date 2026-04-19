@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Support Center | BWPIWPR</title>
+    <style>
+        :root {
+            --primary: #6366f1; /* 现代紫靛色 */
+            --primary-dark: #4338ca;
+            --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f1f5f9;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* Header Style */
+        .header-card {
+            background: var(--bg-gradient);
+            border-radius: 32px;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .brand-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .header-card h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .header-card { padding: 2.5rem 1.5rem; }
+            .header-card h1 { font-size: 2rem; }
+        }
+
+        /* FAQ Styling */
+        .card {
+            background: var(--surface);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-header {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .faq-item {
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .faq-item.active {
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        .faq-trigger {
+            width: 100%;
+            padding: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: left;
+            border: none;
+            background: none;
+            color: var(--text-main);
+        }
+
+        .faq-trigger .chevron {
+            transition: 0.3s;
+            color: var(--text-sub);
+        }
+
+        .faq-item.active .chevron {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.2rem;
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 800px;
+            padding-bottom: 1.2rem;
+        }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 1.25rem; }
+        
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Upload Styling */
+        .upload-wrapper {
+            position: relative;
+            border: 2px dashed #cbd5e1;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .upload-wrapper:hover { border-color: var(--primary); background: #f5f3ff; }
+        
+        .upload-text { font-size: 0.85rem; color: var(--text-sub); }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-submit:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        /* Notification Box */
+        .form-message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            display: none;
+            font-weight: 500;
+            text-align: center;
+        }
+        .success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; display: block; }
+        .error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; display: block; }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header-card">
+        <div class="brand-badge">BWPIWPR OFFICIAL</div>
+        <h1>Support Center</h1>
+        <p>Expert assistance for your wellness journey. We're committed to your satisfaction and respond to all inquiries within 7 hours.</p>
+    </header>
+
+    <div class="content-grid">
+        <!-- FAQ Section -->
+        <section class="card">
+            <div class="section-header">
+                <span>📘</span> Helpful Guides
+            </div>
+            
+            <div id="faqList">
+                <!-- 调换顺序后的 Question 1 (原 Q3) -->
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        1. Vibration feels weak or no sensation
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Vibration is independent of the massage heads. Please check:</p>
+                        <ul style="margin: 10px 0 10px 20px;">
+                            <li>Ensure the "Vibrate" level is set between U1-U5.</li>
+                            <li>Vibration is designed for circulation, not heavy percussion.</li>
+                            <li>Place your palm directly on the seat to verify the humming motor.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 原 Q2 保持不变 -->
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        2. Abnormal motor noise (clicking or humming)
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Normal mechanical sounds include a rhythmic click when heads reverse. If you hear loud metal grinding, please stop use and contact us immediately.</p>
+                    </div>
+                </div>
+
+                <!-- 调换顺序后的 Question 3 (原 Q1) -->
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        3. Device won't turn on or has no power
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Check the DC connection at the back of the cushion and ensure the adapter is securely in the wall. If the unit overheated, let it cool for 60 minutes.</p>
+                    </div>
+                </div>
+
+                <!-- 其他 FAQ 保持 -->
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        4. Heating function issues
+                        <span class="chevron">▼</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>Our heating reaches a safe 107°F (42°C). It feels warm, not scalding, to prevent skin irritation during long sessions.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: #f1f5f9; border-radius: 16px; font-size: 0.9rem;">
+                <strong>Direct Contact:</strong><br>
+                Email: <a href="mailto:support@bwpiwpr.com" style="color: var(--primary); font-weight: bold;">support@bwpiwpr.com</a><br>
+                <em>Average response: 3 hours</em>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section class="card">
+            <div class="section-header">
+                <span>✉️</span> Submit a Ticket
+            </div>
+            
+            <form id="supportForm" name="support" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+                <input type="hidden" name="form-name" value="support">
+                <p style="display:none"><input name="bot-field"></p>
+
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" name="name" required placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" name="email" required placeholder="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Order ID</label>
+                    <input type="text" name="order_id" placeholder="123-4567890-1234567">
+                </div>
+
+                <div class="form-group">
+                    <label>Issue Type</label>
+                    <select name="type">
+                        <option>Technical Issue</option>
+                        <option>Warranty Request</option>
+                        <option>User Guide Inquiry</option>
+                        <option>Shipping/Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea name="message" required rows="4" placeholder="How can we help you today?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Attachments (Photo/Video)</label>
+                    <div class="upload-wrapper" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-text">
+                            <span id="fileName">Click to upload file (Max 5MB)</span>
+                        </div>
+                        <input type="file" name="file" id="fileInput" style="display:none">
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-submit">Send Message</button>
+                <div id="msgBox" class="form-message"></div>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 BWPIWPR Wellness Solutions. All rights reserved.</p>
+    </footer>
+</div>
+
+<script>
+    // FAQ Toggle Logic
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const item = trigger.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) item.classList.add('active');
+        });
+    });
+
+    // File Input Display
+    document.getElementById('fileInput').addEventListener('change', function(e) {
+        const fileName = e.target.files[0]?.name || "Click to upload file (Max 5MB)";
+        document.getElementById('fileName').textContent = fileName;
+    });
+
+    // Netlify Async Submission
+    const form = document.getElementById('supportForm');
+    const btn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msgBox');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        
+        const formData = new FormData(form);
+        
+        try {
+            const response = await fetch("/", {
+                method: "POST",
+                body: formData
+            });
+            
+            if (response.ok) {
+                msg.textContent = "✅ Message sent! We'll be in touch soon.";
+                msg.className = "form-message success";
+                form.reset();
+                document.getElementById('fileName').textContent = "Click to upload file (Max 5MB)";
+            } else {
+                throw new Error();
+            }
+        } catch {
+            msg.textContent = "❌ Error sending message. Please email us directly.";
+            msg.className = "form-message error";
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Send Message';
+        }
+    });
+</script>
+
+</body>
+</html>
